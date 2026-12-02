@@ -48,8 +48,8 @@ h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .35s ease}
 .card>a:hover img{transform:scale(1.03)}
 .card>a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
-.vid{aspect-ratio:16/9;max-width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b1220}
-.vid video{display:block;width:100%;height:100%}
+.vid{aspect-ratio:16/10;max-width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b1220}
+.vid video{display:block;width:100%;height:100%;object-fit:contain}
 .vid.rain{aspect-ratio:16/10;background:#0a0f12}
 .vid.rain video{object-fit:contain}
 h3{font:600 1.08rem/1.25 var(--display);margin:0;text-wrap:balance}
@@ -110,22 +110,28 @@ footer a{color:var(--accent)}
         </a>
       </article>
       <article class="card">
-        <a href="works/metrolink-manchester/index.html" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/metrolink-manchester.jpg" alt="Map of Metrolink lines over population density in Greater Manchester" width="960" height="600"></div>
-          <h3 data-i18n="t_metro">Metrolink and Population Density</h3>
-          <span class="kind" data-i18n="k_metro">Interactive map · Greater Manchester, Census 2021</span>
-        </a>
-      </article>
-      <article class="card wide">
         <div class="vid"><video src="media/us-ground-stop.mp4" poster="previews/us-ground-stop.jpg" controls muted playsinline preload="none" aria-label="Animated map of US air traffic during the ground stop"></video></div>
         <h3 data-i18n="t_ground">The Day US Skies Emptied</h3>
         <span class="kind" data-i18n="k_ground">Video · ADS-B flights during the FAA ground stop, 13 Nov 2026</span>
       </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-population">
+    <h2 id="s-population" data-i18n="s_population">Population</h2>
+    <div class="grid">
       <article class="card">
-        <a href="works/frankfurt-accidents/index.html" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/frankfurt-accidents.jpg" alt="Grid map of accident trends in Frankfurt" width="960" height="600"></div>
-          <h3 data-i18n="t_acc">Frankfurt Traffic Accidents 2020–2025</h3>
-          <span class="kind" data-i18n="k_acc">Analysis · 17,722 accidents on a 250 m grid</span>
+        <a href="https://ilyas-ku.github.io/germany_population/docs/" target="_blank" rel="noopener">
+          <div class="shot"><img src="previews/german-atlas.jpg" alt="Hexagon map of population density in Germany" width="960" height="600"></div>
+          <h3 data-i18n="t_atlas">German Atlas: the 2022 Census on a Map</h3>
+          <span class="kind" data-i18n="k_atlas">Interactive map · 64 indicators, 10,949 municipalities</span>
+        </a>
+      </article>
+      <article class="card">
+        <a href="https://ilyas-ku.github.io/Germany_pop/" target="_blank" rel="noopener">
+          <div class="shot"><img src="previews/population-buffer.jpg" alt="Map of Germany with a circle holding as many people as Berlin" width="960" height="600"></div>
+          <h3 data-i18n="t_pop">How Much Land Holds as Many People as Berlin?</h3>
+          <span class="kind" data-i18n="k_pop">Interactive map · population 1871–2019</span>
         </a>
       </article>
     </div>
@@ -151,13 +157,6 @@ footer a{color:var(--accent)}
           <div class="shot"><img src="previews/rain-down-the-drain.jpg" alt="Data story title: Rain down the drain" width="960" height="600"></div>
           <h3 data-i18n="t_rain">Rain Down the Drain</h3>
           <span class="kind" data-i18n="k_rain">Data story · Frankfurt roof runoff vs drinking water</span>
-        </a>
-      </article>
-      <article class="card">
-        <a href="works/forests/index.html" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/forests.jpg" alt="Title page of the forest gain analysis" width="960" height="600"></div>
-          <h3 data-i18n="t_forest">Are Forests Growing Back?</h3>
-          <span class="kind" data-i18n="k_forest">Analysis · FAO statistics vs Landsat, 1995–2025</span>
         </a>
       </article>
       <article class="card">
@@ -211,28 +210,14 @@ footer a{color:var(--accent)}
     </div>
   </section>
 
-  <section aria-labelledby="s-society">
-    <h2 id="s-society" data-i18n="s_society">Population &amp; society</h2>
+  <section aria-labelledby="s-cities">
+    <h2 id="s-cities" data-i18n="s_cities">Cities &amp; society</h2>
     <div class="grid">
       <article class="card">
-        <a href="https://ilyas-ku.github.io/germany_population/docs/" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/german-atlas.jpg" alt="Hexagon map of population density in Germany" width="960" height="600"></div>
-          <h3 data-i18n="t_atlas">German Atlas: the 2022 Census on a Map</h3>
-          <span class="kind" data-i18n="k_atlas">Interactive map · 64 indicators, 10,949 municipalities</span>
-        </a>
-      </article>
-      <article class="card">
-        <a href="https://ilyas-ku.github.io/Germany_pop/" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/population-buffer.jpg" alt="Map of Germany with a circle holding as many people as Berlin" width="960" height="600"></div>
-          <h3 data-i18n="t_pop">How Much Land Holds as Many People as Berlin?</h3>
-          <span class="kind" data-i18n="k_pop">Interactive map · population 1871–2019</span>
-        </a>
-      </article>
-      <article class="card">
-        <a href="works/amsterbrusseldorf/index.html" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/amsterbrusseldorf.jpg" alt="Title page: can Amsterbrusseldorf feed itself" width="960" height="600"></div>
-          <h3 data-i18n="t_amster">Can Amsterbrusseldorf Feed Itself?</h3>
-          <span class="kind" data-i18n="k_amster">Analysis · land balance for 39.2 million people</span>
+        <a href="works/frankfurt-accidents/index.html" target="_blank" rel="noopener">
+          <div class="shot"><img src="previews/frankfurt-accidents.jpg" alt="Grid map of accident trends in Frankfurt" width="960" height="600"></div>
+          <h3 data-i18n="t_acc">Frankfurt Traffic Accidents 2020–2025</h3>
+          <span class="kind" data-i18n="k_acc">Analysis · 17,722 accidents on a 250 m grid</span>
         </a>
       </article>
       <article class="card">
@@ -243,27 +228,27 @@ footer a{color:var(--accent)}
         </a>
       </article>
       <article class="card">
-        <a href="works/rochdale-creative-map/index.html" target="_blank" rel="noopener">
-          <div class="shot"><img src="previews/rochdale-creative-map.jpg" alt="Map of creative places in Rochdale borough" width="960" height="600"></div>
-          <h3 data-i18n="t_roch">Rochdale Creative Map</h3>
-          <span class="kind" data-i18n="k_roch">Interactive map · 1,162 creative places</span>
+        <a href="works/amsterbrusseldorf/index.html" target="_blank" rel="noopener">
+          <div class="shot"><img src="previews/amsterbrusseldorf.jpg" alt="Title page: can Amsterbrusseldorf feed itself" width="960" height="600"></div>
+          <h3 data-i18n="t_amster">Can Amsterbrusseldorf Feed Itself?</h3>
+          <span class="kind" data-i18n="k_amster">Analysis · land balance for 39.2 million people</span>
         </a>
       </article>
     </div>
   </section>
 
-  <footer><span data-i18n="footer">Data: DWD, Destatis, Zensus 2022, ONS, FAO, GLAD, DELFI, Geoportal Berlin, DVF, adsb.lol, OpenStreetMap and others, credited on each page.</span> <span data-i18n="code">Code:</span> <a href="https://github.com/Ilyas-ku" target="_blank" rel="noopener">GitHub</a>.</footer>
+  <footer><span data-i18n="footer">Data: DWD, Destatis, Zensus 2022, DELFI, Geoportal Berlin, DVF, adsb.lol, OpenStreetMap and others, credited on each page.</span> <span data-i18n="code">Code:</span> <a href="https://github.com/Ilyas-ku" target="_blank" rel="noopener">GitHub</a>.</footer>
 </div>
 
 <script>
 const T = {
   de: {
-    s_transport: "Verkehr & Mobilität", s_climate: "Klima & Umwelt", s_society: "Bevölkerung & Gesellschaft",
-    t_metro: "Metrolink und Bevölkerungsdichte", k_metro: "Interaktive Karte · Greater Manchester, Zensus 2021",
-    t_forest: "Wachsen die Wälder wieder?", k_forest: "Analyse · FAO-Statistik vs. Landsat, 1995–2025",
+    s_transport: "Verkehr & Mobilität", s_population: "Bevölkerung", s_cities: "Städte & Gesellschaft", s_climate: "Klima & Umwelt", s_society: "Bevölkerung & Gesellschaft",
+   
+   
     t_sunset: "Sonnenuntergang nach Feierabend", k_sunset: "Interaktive Karte · Europa am 21. Dezember",
     t_atlas: "Deutschlandatlas: der Zensus 2022 auf der Karte", k_atlas: "Interaktive Karte · 64 Kennzahlen, 10.949 Gemeinden",
-    t_roch: "Kreativkarte Rochdale", k_roch: "Interaktive Karte · 1.162 kreative Orte",
+   
     intro: "Interaktive Karten und Analysen städtischer Daten: ÖPNV, Klima, Wohnen und Bevölkerung. Offene Daten, eigene Auswertung, veröffentlicht als Webkarten und Datenstorys.",
     s_transit: "Öffentlicher Verkehr", s_air: "Luftverkehr", s_housing: "Wohnen & Bauen", s_land: "Bevölkerung, Fläche & Alltag",
     t_reach: "Transit Reach: Wie weit kommt man in einer Stunde?", k_reach: "Interaktive Karte · GTFS mit echten Verspätungen",
@@ -282,15 +267,15 @@ const T = {
     t_amster: "Kann sich Amsterbrusseldorf selbst ernähren?", k_amster: "Analyse · Flächenbilanz für 39,2 Mio. Menschen",
     t_beer: "Der Bier-Brötchen-Index", k_beer: "Methode · Bäckereien vs. Kneipen in 500-m-Sechsecken",
     t_acc: "Verkehrsunfälle in Frankfurt 2020–2025", k_acc: "Analyse · 17.722 Unfälle im 250-m-Raster",
-    footer: "Daten: DWD, Destatis, Zensus 2022, ONS, FAO, GLAD, DELFI, Geoportal Berlin, DVF, adsb.lol, OpenStreetMap und weitere, Quellen auf jeder Seite.", code: "Code:"
+    footer: "Daten: DWD, Destatis, Zensus 2022, DELFI, Geoportal Berlin, DVF, adsb.lol, OpenStreetMap und weitere, Quellen auf jeder Seite.", code: "Code:"
   },
   ru: {
-    s_transport: "Транспорт и мобильность", s_climate: "Климат и природа", s_society: "Население и общество",
-    t_metro: "Metrolink и плотность населения", k_metro: "Интерактивная карта · Большой Манчестер, перепись 2021",
-    t_forest: "Леса возвращаются?", k_forest: "Анализ · статистика ФАО и Landsat, 1995–2025",
+    s_transport: "Транспорт и мобильность", s_population: "Население", s_cities: "Города и общество", s_climate: "Климат и природа", s_society: "Население и общество",
+   
+   
     t_sunset: "Закат после работы", k_sunset: "Интерактивная карта · Европа 21 декабря",
     t_atlas: "Атлас Германии: перепись 2022 на карте", k_atlas: "Интерактивная карта · 64 показателя, 10 949 муниципалитетов",
-    t_roch: "Креативная карта Рочдейла", k_roch: "Интерактивная карта · 1 162 креативных места",
+   
     intro: "Интерактивные карты и анализ городских данных: общественный транспорт, климат, жильё и население. Открытые данные и собственная обработка, результат в виде веб-карт и историй на данных.",
     s_transit: "Общественный транспорт", s_air: "Авиация", s_housing: "Жильё и стройка", s_land: "Население, земля и повседневная жизнь",
     t_reach: "Transit Reach: куда можно доехать за час?", k_reach: "Интерактивная карта · GTFS с реальными задержками",
@@ -309,7 +294,7 @@ const T = {
     t_amster: "Может ли Amsterbrusseldorf прокормить себя?", k_amster: "Анализ · земельный баланс для 39,2 млн человек",
     t_beer: "Индекс пива и булочек", k_beer: "Методология · пекарни и бары в шестиугольниках 500 м",
     t_acc: "ДТП во Франкфурте 2020–2025", k_acc: "Анализ · 17 722 ДТП на сетке 250 м",
-    footer: "Данные: DWD, Destatis, Zensus 2022, ONS, FAO, GLAD, DELFI, Geoportal Berlin, DVF, adsb.lol, OpenStreetMap и другие, источники указаны на каждой странице.", code: "Код:"
+    footer: "Данные: DWD, Destatis, Zensus 2022, DELFI, Geoportal Berlin, DVF, adsb.lol, OpenStreetMap и другие, источники указаны на каждой странице.", code: "Код:"
   }
 };
 const nodes = [...document.querySelectorAll("[data-i18n]")];
