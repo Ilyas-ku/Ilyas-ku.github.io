@@ -1,0 +1,378 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rochdale Creative Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-height app — filter rail on the left, vector map (no tiles) on the right; stacks on phones. */
+:root{
+  --bg:#f5f6f4; --panel:#ffffff; --fg:#1d2430; --muted:#5d6675; --line:#dde1e6;
+  --accent:#9b3b2a;            /* mill-brick red */
+  --land:#eef0ea; --ward:#e3e7dd; --wardline:#b9c0b0; --road:#c9c3b8; --mway:#d9a35a; --water:#7fb1d6; --rail:#8a8f99;
+  --chip:#f0f2f4;
+  --f-display:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --panel:#1a1f27; --fg:#e7eaee; --muted:#9aa3b0; --line:#2c333d; --accent:#e07a5f;
+  --land:#161b21; --ward:#1d232b; --wardline:#3a434e; --road:#3d434c; --mway:#9a7440; --water:#3c6f96; --rail:#6b717b; --chip:#232a33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --panel:#1a1f27; --fg:#e7eaee; --muted:#9aa3b0; --line:#2c333d; --accent:#e07a5f;
+  --land:#161b21; --ward:#1d232b; --wardline:#3a434e; --road:#3d434c; --mway:#9a7440; --water:#3c6f96; --rail:#6b717b; --chip:#232a33; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px}
+.app{display:grid;grid-template-columns:minmax(300px,360px) 1fr;height:100%;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px}
+header{padding-block:18px 10px;display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--f-display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:.82rem;line-height:1.45;margin:0}
+.stats{display:flex;gap:14px;padding-block:8px;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--f-display);font-size:1.25rem}
+.stats small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.controls{display:flex;flex-direction:column;gap:10px;padding-block:12px;overflow:auto;min-height:0;flex:1}
+label.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+input[type=search],select{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cats{display:flex;flex-direction:column;gap:2px}
+.cat{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;cursor:pointer;border:0;background:none;color:var(--fg);font:inherit;text-align:left}
+.cat:hover{background:var(--chip)}
+.cat .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(0,0,0,.25)}
+.cat .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
+.cat[aria-pressed="false"]{opacity:.38}
+.cat[aria-pressed="false"] .dot{background:transparent!important}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:5px;padding:4px 9px;font:inherit;font-size:.78rem;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.chk{display:flex;gap:8px;align-items:center;font-size:.85rem}
+.list{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:1px}
+.list h3{margin:0 0 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.item{display:grid;grid-template-columns:10px 1fr;gap:8px;align-items:start;padding:5px 4px;border-radius:4px;cursor:pointer;background:none;border:0;color:var(--fg);font:inherit;text-align:left}
+.item:hover{background:var(--chip)}
+.item .dot{width:9px;height:9px;border-radius:50%;margin-top:5px}
+.item small{display:block;color:var(--muted);font-size:.75rem}
+.more{color:var(--muted);font-size:.78rem;padding:6px 4px}
+.ft{color:var(--muted);font-size:.72rem;line-height:1.4;padding-block:8px 14px;border-top:1px solid var(--line)}
+#map{height:100%;width:100%;background:var(--land);min-height:0}
+.lbl-town{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--fg);text-shadow:0 0 3px var(--land),0 0 3px var(--land);white-space:nowrap;pointer-events:none;letter-spacing:.02em}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 60vh;height:auto}
+  aside{border-right:0;border-bottom:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .controls{overflow:visible}
+  .list{max-height:320px;overflow:auto}
+}
+/* --- Leaflet core (inlined; CDN stylesheets are blocked) --- */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;font-family:var(--f-body);outline-offset:1px}
+.leaflet-container a{color:var(--accent)}
+.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;user-select:none;display:block}
+.leaflet-pane>svg path{pointer-events:none}.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}
+.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}
+.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right;margin-right:10px}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
+.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:move}
+.leaflet-bar{box-shadow:0 1px 4px rgba(0,0,0,.25);border-radius:5px}
+.leaflet-bar a{background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line);width:30px;height:30px;line-height:30px;display:block;text-align:center;text-decoration:none;font:700 18px/30px var(--f-body)}
+.leaflet-bar a:first-child{border-radius:5px 5px 0 0}.leaflet-bar a:last-child{border-radius:0 0 5px 5px;border-bottom:none}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--muted);font-size:10px;padding:1px 6px;margin:0!important}
+.leaflet-popup{position:absolute;text-align:left;margin-bottom:20px}
+.leaflet-popup-content-wrapper{padding:1px;border-radius:8px;background:var(--panel);color:var(--fg);box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.leaflet-popup-content{margin:12px 14px;line-height:1.4;font-size:13px;min-height:1px;max-width:300px}
+.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}
+.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:var(--panel);box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:var(--muted);text-decoration:none;background:transparent}
+.leaflet-tooltip{position:absolute;padding:4px 7px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:12px}
+.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{display:none}
+/* --- markercluster (inlined) --- */
+.marker-cluster{background-clip:padding-box;border-radius:50%;background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.marker-cluster div{width:30px;height:30px;margin-left:5px;margin-top:5px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font:600 12px/30px var(--f-body);font-variant-numeric:tabular-nums}
+.marker-cluster span{line-height:30px}
+.leaflet-cluster-anim .leaflet-marker-icon,.leaflet-cluster-anim .leaflet-marker-shadow{transition:transform .3s ease-out,opacity .3s ease-in}
+.leaflet-cluster-spider-leg{transition:stroke-dashoffset .3s ease-out,stroke-opacity .3s ease-in}
+.pin{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);box-sizing:border-box}
+.pin.low{opacity:.55;border-style:dashed}
+.pop h4{font-family:var(--f-display);font-size:15px;margin:0 0 2px;line-height:1.25}
+.pop .k{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:9px;color:#fff;margin:2px 0 6px}
+.pop p{margin:4px 0}.pop .m{color:var(--muted);font-size:12px}
+.pop .flag{color:var(--accent);font-size:12px}
+@media (prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated,.leaflet-cluster-anim .leaflet-marker-icon{transition:none}}
+</style>
+
+<div class="app">
+  <aside>
+    <header>
+      <h1>Rochdale <span>Creative</span> Map</h1>
+      <p class="sub">Creative and cultural places, groups, artists and companies across Rochdale Metropolitan Borough: Rochdale, Heywood, Middleton and the Pennines townships.</p>
+    </header>
+    <div class="stats">
+      <div><b id="sShown">0</b><small>shown</small></div>
+      <div><b id="sTotal">0</b><small>mapped</small></div>
+      <div><b id="sWards">20</b><small>wards</small></div>
+    </div>
+    <div class="controls">
+      <div>
+        <label class="lbl" for="q">Search</label>
+        <input id="q" type="search" placeholder="Name, activity, street or postcode">
+      </div>
+      <div class="row2">
+        <div><label class="lbl" for="tw">Township</label>
+          <select id="tw"><option value="">All townships</option><option>Rochdale</option><option>Heywood</option><option>Middleton</option><option>Pennines</option></select></div>
+        <div><label class="lbl" for="src">Source</label>
+          <select id="src"><option value="">All sources</option><option value="Rochdale Creates">Rochdale Creates</option><option value="Companies House">Companies House</option><option value="Student asset mapping">Student survey</option><option value="OpenStreetMap">OpenStreetMap</option><option value="Council">Council libraries</option><option value="Web research">Web research</option></select></div>
+      </div>
+      <div class="chk"><input type="checkbox" id="hideLow"><label for="hideLow">Hide low-confidence entries</label></div>
+      <div>
+        <label class="lbl">Categories</label>
+        <div class="btns" style="margin:4px 0 6px"><button class="btn" id="all" type="button">All creative</button><button class="btn" id="none" type="button">Clear</button></div>
+        <div class="cats" id="cats"></div>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    <footer class="ft">Sources: Rochdale Creates directory, RBC student asset mapping survey, Companies House (Nov 2026), OpenStreetMap contributors, Rochdale Borough Council, ONS ward boundaries (Dec 2024), postcodes.io. Points without a street address sit at their postcode centre. Compiled 25 Nov 2026.</footer>
+  </aside>
+  <div id="map" role="region" aria-label="Map of creative places in Rochdale borough"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script>
+const CATS = [
+ ["Venues & arts centres","#c0392b"],["Museums, galleries & heritage","#8e5a2b"],["Libraries","#6b7a2e"],
+ ["Music","#7b3fa0"],["Performing arts","#d6458b"],["Visual arts & crafts","#e07b1f"],
+ ["Film, TV, photography & media","#1f78b4"],["Writing & publishing","#2a9d8f"],["Design, architecture & advertising","#4f5bd5"],
+ ["Games & creative tech","#00a6c8"],["Arts education","#9c8f2a"],["Community arts & networks","#3f8f4f"],
+ ["Festivals & events","#e6b800"],["Public art","#a0522d"],["Parks & public spaces","#5c9e3a"],["Creative retail","#7d8590"],
+ ["Support organisations & spaces","#9aa0a6"],["IT & software (DCMS wide definition)","#5a6b80"]
+];
+const COLOR = Object.fromEntries(CATS);
+const OFF_BY_DEFAULT = new Set(["Support organisations & spaces","IT & software (DCMS wide definition)"]);
+const active = new Set(CATS.map(c=>c[0]).filter(c=>!OFF_BY_DEFAULT.has(c)));
+const esc = s => String(s??"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+const map = L.map("map",{zoomControl:true,preferCanvas:false,minZoom:10,maxZoom:18,attributionControl:true});
+map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors · ONS boundaries");
+map.setView([53.59,-2.15],12);
+
+let wardLayer, lineLayer, points=[], cluster;
+const TOWNS = [["Rochdale",53.6158,-2.1561],["Heywood",53.5926,-2.2186],["Middleton",53.5526,-2.2010],["Littleborough",53.6440,-2.0950],["Milnrow",53.6080,-2.1110],["Wardle",53.6480,-2.1310],["Castleton",53.5930,-2.1780],["Norden",53.6300,-2.2050],["Newhey",53.5990,-2.0980]];
+
+function styleBase(){
+  if(wardLayer) wardLayer.setStyle({color:css("--wardline"),weight:1,fillColor:css("--ward"),fillOpacity:1});
+  if(lineLayer) lineLayer.setStyle(f=>lineStyle(f));
+}
+function lineStyle(f){
+  const k=f.properties.k;
+  if(k==="motorway") return {color:css("--mway"),weight:3.2,opacity:.9};
+  if(k==="road") return {color:css("--road"),weight:1.6,opacity:.9};
+  if(k==="rail") return {color:css("--rail"),weight:1.2,dashArray:"4 3",opacity:.8};
+  if(k==="lake") return {color:css("--water"),weight:1,fillColor:css("--water"),fillOpacity:.6};
+  if(k==="canal") return {color:css("--water"),weight:1.6,opacity:.9,dashArray:"1 0"};
+  return {color:css("--water"),weight:1.8,opacity:.85};
+}
+
+function pinIcon(p){
+  return L.divIcon({className:"",html:`<div class="pin${p.cf==="low"?" low":""}" style="background:${COLOR[p.c]}"></div>`,iconSize:[12,12],iconAnchor:[6,6]});
+}
+function popup(p){
+  const flags=[];
+  if(p.pr && !p.pr.startsWith("exact") && p.pr!=="postcode centroid") flags.push(`Location ${esc(p.pr)}`);
+  if(p.no) flags.push(esc(p.no));
+  const web = p.web ? `<p><a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")).slice(0,45)}</a></p>`:"";
+  const co = p.co ? `<p class="m">Company ${esc(p.co)}${p.inc?` · incorporated ${esc(p.inc)}`:""}</p>`:"";
+  return `<div class="pop"><h4>${esc(p.n)}</h4><span class="k" style="background:${COLOR[p.c]}">${esc(p.c)}</span>
+    ${p.d?`<p>${esc(p.d)}${p.d.length>=279?"…":""}</p>`:""}
+    ${p.t && !p.d?`<p class="m">${esc(p.t)}</p>`:""}
+    <p class="m">${esc(p.a||"")}${p.w?`<br>${esc(p.w)} ward · ${esc(p.tw)}`:""}</p>${web}${co}
+    ${p.ac||p.cap?`<p class="m">${p.ac?`Access: ${esc(p.ac)}`:""}${p.ac&&p.cap?"<br>":""}${p.cap?`Capacity: ${esc(p.cap)}`:""}</p>`:""}
+    ${flags.length?`<p class="flag">${flags.join("<br>")}</p>`:""}
+    <p class="m">Source: ${/^https?:/.test(p.u)?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.s)}</a>`:esc(p.s)} · ${esc(p.i)}</p></div>`;
+}
+
+function buildCats(){
+  const counts={}; points.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);
+  const box=document.getElementById("cats"); box.innerHTML="";
+  CATS.forEach(([c,col])=>{
+    if(!counts[c]) return;
+    const b=document.createElement("button"); b.type="button"; b.className="cat"; b.setAttribute("aria-pressed",active.has(c));
+    b.innerHTML=`<span class="dot" style="background:${col}"></span><span>${esc(c)}</span><span class="n">${counts[c]}</span>`;
+    b.onclick=()=>{active.has(c)?active.delete(c):active.add(c); b.setAttribute("aria-pressed",active.has(c)); render();};
+    box.appendChild(b);
+  });
+}
+function filtered(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const tw=document.getElementById("tw").value, src=document.getElementById("src").value, hide=document.getElementById("hideLow").checked;
+  return points.filter(p=>active.has(p.c) && (!tw||p.tw===tw) && (!src||p.s.includes(src==="Council"?"Rochdale Borough Council":src)) && (!hide||p.cf!=="low")
+    && (!q || (p.n+" "+p.t+" "+p.a+" "+p.p+" "+p.d+" "+p.w).toLowerCase().includes(q)));
+}
+function render(){
+  const f=filtered();
+  cluster.clearLayers();
+  cluster.addLayers(f.map(p=>p._m));
+  document.getElementById("sShown").textContent=f.length.toLocaleString("en-GB");
+  const list=document.getElementById("list");
+  const sorted=[...f].sort((a,b)=>(a.s.includes("Companies House")-b.s.includes("Companies House"))||a.n.localeCompare(b.n));
+  list.innerHTML=`<h3>${f.length.toLocaleString("en-GB")} results</h3>`;
+  sorted.slice(0,150).forEach(p=>{
+    const b=document.createElement("button"); b.type="button"; b.className="item";
+    b.innerHTML=`<span class="dot" style="background:${COLOR[p.c]}"></span><span>${esc(p.n)}<small>${esc(p.c)} · ${esc(p.tw||"")}</small></span>`;
+    b.onclick=()=>{cluster.zoomToShowLayer(p._m,()=>p._m.openPopup());};
+    list.appendChild(b);
+  });
+  if(f.length>150){const m=document.createElement("div");m.className="more";m.textContent=`Showing 150 of ${f.length}. Narrow the search or categories to see the rest.`;list.appendChild(m);}
+}
+
+Promise.all(["rochdale_wards.geojson","base_lines.geojson","points.json"].map(u=>fetch(u).then(r=>{if(!r.ok) throw new Error(u+" "+r.status); return r.json();})))
+.then(([wards,lines,pts])=>{
+  wardLayer=L.geoJSON(wards,{interactive:true,onEachFeature:(f,l)=>l.bindTooltip(f.properties.ward,{sticky:true})}).addTo(map);
+  lineLayer=L.geoJSON(lines,{interactive:false}).addTo(map);
+  styleBase();
+  const b=wardLayer.getBounds(); map.setMaxBounds(b.pad(0.4));
+  const fit=()=>{map.invalidateSize(); const s=map.getSize(); if(s.x>50&&s.y>50) map.fitBounds(b,{padding:[10,10],maxZoom:13}); else map.setView(b.getCenter(),11);};
+  fit(); let fitted=map.getSize().y>50;
+  new ResizeObserver(()=>{map.invalidateSize(); if(!fitted&&map.getSize().y>50){fitted=true;fit();}}).observe(document.getElementById("map"));
+  TOWNS.forEach(([n,la,lo])=>L.marker([la,lo],{icon:L.divIcon({className:"lbl-town",html:n,iconSize:null}),interactive:false,keyboard:false}).addTo(map));
+  cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:38,spiderfyOnMaxZoom:true,disableClusteringAtZoom:17,chunkedLoading:true});
+  map.addLayer(cluster);
+  points=pts;
+  points.forEach(p=>{p._m=L.marker([p.la,p.lo],{icon:pinIcon(p),title:p.n}).bindPopup(()=>popup(p),{maxWidth:300});});
+  document.getElementById("sTotal").textContent=points.length.toLocaleString("en-GB");
+  buildCats(); render();
+})
+.catch(e=>{document.getElementById("list").innerHTML=`<p class="more">The map data did not load (${esc(e.message)}). Reload the page to try again.</p>`;});
+
+["q","tw","src","hideLow"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("all").onclick=()=>{CATS.forEach(([c])=>{if(!OFF_BY_DEFAULT.has(c)) active.add(c); else active.delete(c);}); buildCats(); render();};
+document.getElementById("none").onclick=()=>{active.clear(); buildCats(); render();};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",styleBase);
+new MutationObserver(styleBase).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+</script>
+
+
+<script id="i18n-data">window.I18N={"dict": {"Rochdale Creative Map": ["Kreativkarte Rochdale", "Креативная карта Рочдейла"], "Creative": ["Kreativkarte", "Креативная"], "Map": ["", "карта"], "Creative and cultural places, groups, artists and companies across Rochdale Metropolitan Borough: Rochdale, Heywood, Middleton and the Pennines townships.": ["Kreative und kulturelle Orte, Gruppen, Künstler und Unternehmen im Metropolitan Borough Rochdale: Rochdale, Heywood, Middleton und die Pennines-Townships.", "Креативные и культурные места, сообщества, художники и компании в округе Рочдейл: Рочдейл, Хейвуд, Мидлтон и тауншипы Пеннинских холмов."], "shown": ["angezeigt", "показано"], "mapped": ["auf der Karte", "на карте"], "wards": ["Wards", "участков"], "Search": ["Suche", "Поиск"], "Township": ["Township", "Тауншип"], "All townships": ["Alle Townships", "Все тауншипы"], "Source": ["Quelle", "Источник"], "All sources": ["Alle Quellen", "Все источники"], "Student survey": ["Studierendenumfrage", "Опрос студентов"], "Council libraries": ["Stadtbibliotheken", "Библиотеки совета"], "Web research": ["Webrecherche", "Поиск в интернете"], "Hide low-confidence entries": ["Unsichere Einträge ausblenden", "Скрыть ненадёжные записи"], "Categories": ["Kategorien", "Категории"], "All creative": ["Alles Kreative", "Всё креативное"], "Clear": ["Leeren", "Сбросить"], "Name, activity, street or postcode": ["Name, Tätigkeit, Straße oder Postleitzahl", "Название, занятие, улица или индекс"], "Map of creative places in Rochdale borough": ["Karte kreativer Orte im Borough Rochdale", "Карта креативных мест округа Рочдейл"], "Sources: Rochdale Creates directory, RBC student asset mapping survey, Companies House (Nov 2026), OpenStreetMap contributors, Rochdale Borough Council, ONS ward boundaries (Dec 2024), postcodes.io. Points without a street address sit at their postcode centre. Compiled 25 Nov 2026.": ["Quellen: Verzeichnis Rochdale Creates, Studierendenumfrage des RBC zur Bestandsaufnahme, Companies House (Nov. 2026), OpenStreetMap-Mitwirkende, Rochdale Borough Council, ONS-Ward-Grenzen (Dez. 2024), postcodes.io. Punkte ohne Straßenadresse liegen im Mittelpunkt ihrer Postleitzahl. Zusammengestellt am 25.11.2026.", "Источники: каталог Rochdale Creates, опрос студентов RBC по картированию ресурсов, Companies House (ноябрь 2026), участники OpenStreetMap, Rochdale Borough Council, границы участков ONS (декабрь 2024), postcodes.io. Точки без адреса стоят в центре своего почтового индекса. Собрано 25.11.2026."], "© OpenStreetMap contributors · ONS boundaries": ["© OpenStreetMap-Mitwirkende · ONS-Grenzen", "© участники OpenStreetMap · границы ONS"], "Venues & arts centres": ["Veranstaltungsorte & Kunstzentren", "Площадки и арт-центры"], "Museums, galleries & heritage": ["Museen, Galerien & Kulturerbe", "Музеи, галереи и наследие"], "Libraries": ["Bibliotheken", "Библиотеки"], "Music": ["Musik", "Музыка"], "Performing arts": ["Darstellende Kunst", "Исполнительские искусства"], "Visual arts & crafts": ["Bildende Kunst & Handwerk", "Изобразительное искусство и ремёсла"], "Film, TV, photography & media": ["Film, TV, Fotografie & Medien", "Кино, ТВ, фото и медиа"], "Writing & publishing": ["Schreiben & Verlagswesen", "Литература и издательское дело"], "Design, architecture & advertising": ["Design, Architektur & Werbung", "Дизайн, архитектура и реклама"], "Games & creative tech": ["Games & Kreativtechnologie", "Игры и креативные технологии"], "Arts education": ["Kunstbildung", "Художественное образование"], "Community arts & networks": ["Community-Kunst & Netzwerke", "Местное искусство и сообщества"], "Festivals & events": ["Festivals & Events", "Фестивали и события"], "Public art": ["Kunst im öffentlichen Raum", "Паблик-арт"], "Parks & public spaces": ["Parks & öffentliche Räume", "Парки и общественные пространства"], "Creative retail": ["Kreativer Handel", "Креативная торговля"], "Support organisations & spaces": ["Unterstützende Organisationen & Räume", "Поддерживающие организации и пространства"], "IT & software (DCMS wide definition)": ["IT & Software (weite DCMS-Definition)", "IT и софт (широкое определение DCMS)"]}, "frag": [["Venues & arts centres · ", "Veranstaltungsorte & Kunstzentren · ", "Площадки и арт-центры · "], ["Museums, galleries & heritage · ", "Museen, Galerien & Kulturerbe · ", "Музеи, галереи и наследие · "], ["Libraries · ", "Bibliotheken · ", "Библиотеки · "], ["Music · ", "Musik · ", "Музыка · "], ["Performing arts · ", "Darstellende Kunst · ", "Исполнительские искусства · "], ["Visual arts & crafts · ", "Bildende Kunst & Handwerk · ", "Изобразительное искусство и ремёсла · "], ["Film, TV, photography & media · ", "Film, TV, Fotografie & Medien · ", "Кино, ТВ, фото и медиа · "], ["Writing & publishing · ", "Schreiben & Verlagswesen · ", "Литература и издательское дело · "], ["Design, architecture & advertising · ", "Design, Architektur & Werbung · ", "Дизайн, архитектура и реклама · "], ["Games & creative tech · ", "Games & Kreativtechnologie · ", "Игры и креативные технологии · "], ["Arts education · ", "Kunstbildung · ", "Художественное образование · "], ["Community arts & networks · ", "Community-Kunst & Netzwerke · ", "Местное искусство и сообщества · "], ["Festivals & events · ", "Festivals & Events · ", "Фестивали и события · "], ["Public art · ", "Kunst im öffentlichen Raum · ", "Паблик-арт · "], ["Parks & public spaces · ", "Parks & öffentliche Räume · ", "Парки и общественные пространства · "], ["Creative retail · ", "Kreativer Handel · ", "Креативная торговля · "], ["Support organisations & spaces · ", "Unterstützende Organisationen & Räume · ", "Поддерживающие организации и пространства · "], ["IT & software (DCMS wide definition) · ", "IT & Software (weite DCMS-Definition) · ", "IT и софт (широкое определение DCMS) · "], [" results", " Ergebnisse", " результатов"], ["Showing 150 of ", "Angezeigt: 150 von ", "Показано 150 из "], [". Narrow the search or categories to see the rest.", ". Suche oder Kategorien eingrenzen, um den Rest zu sehen.", ". Уточните поиск или категории, чтобы увидеть остальные."], [" ward · ", " (Ward) · ", " (участок) · "], ["Location ", "Lage: ", "Расположение: "], ["postcode centroid", "Mittelpunkt der Postleitzahl", "центр почтового индекса"]]};</script>
+<script id="i18n-runtime">(function () {
+  // Page translations: exact text lookups (I18N.dict) plus substring rules
+  // (I18N.frag) for text that scripts build at runtime. English is the source.
+  var D = (window.I18N && window.I18N.dict) || {};
+  var F = ((window.I18N && window.I18N.frag) || []).slice().sort(function (a, b) { return b[0].length - a[0].length; });
+  var LANGS = ["en", "de", "ru"], IDX = { de: 0, ru: 1 };
+  var ATTRS = ["aria-label", "placeholder", "title", "alt"];
+  var orig = new WeakMap(), origAttr = new WeakMap(), wrote = new WeakMap(), wroteAttr = new WeakMap();
+  var lang = "en";
+
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+  function tr(en) {
+    if (lang === "en") return en;
+    var k = norm(en);
+    if (!k || !/[A-Za-zÀ-ÿ]/.test(k)) return en;
+    var hit = D[k];
+    var out = hit ? hit[IDX[lang]] : null;
+    if (out == null) {
+      // pad with spaces so rules that start or end with a space also match at the edges
+      var t = " " + k + " ", changed = false;
+      for (var i = 0; i < F.length; i++) {
+        if (t.indexOf(F[i][0]) !== -1) { t = t.split(F[i][0]).join(F[i][1 + IDX[lang]]); changed = true; }
+      }
+      if (!changed) return en;
+      out = t.trim();
+    }
+    var lead = en.match(/^\s*/)[0], trail = en.match(/\s*$/)[0];
+    return lead + out + trail;
+  }
+  function doText(n) {
+    var p = n.parentNode;
+    if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || (p.closest && p.closest("#i18n-switch"))) return;
+    if (!orig.has(n)) orig.set(n, n.nodeValue);
+    var v = tr(orig.get(n));
+    if (n.nodeValue !== v) { wrote.set(n, v); n.nodeValue = v; }
+  }
+  function doEl(el) {
+    if (el.id === "i18n-switch") return;
+    var m = origAttr.get(el);
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i];
+      if (!el.hasAttribute(a)) continue;
+      if (!m) { m = {}; origAttr.set(el, m); }
+      if (!(a in m)) m[a] = el.getAttribute(a);
+      var v = tr(m[a]);
+      if (el.getAttribute(a) !== v) {
+        var w = wroteAttr.get(el) || {}; w[a] = v; wroteAttr.set(el, w);
+        el.setAttribute(a, v);
+      }
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.nodeName)) return;
+    doEl(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    var n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) doText(n);
+      else if (n.id === "i18n-switch") continue;
+      else doEl(n);
+    }
+  }
+  var titleEn = document.title;
+  function apply() {
+    walk(document.body);
+    document.title = tr(titleEn);
+    document.documentElement.lang = lang;
+  }
+  // Page scripts keep writing English; record it as the new original and
+  // translate it, but ignore the mutations this script made itself.
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], t = m.target;
+      if (m.type === "characterData") {
+        if (t.nodeValue === wrote.get(t)) continue;
+        orig.set(t, t.nodeValue);
+        if (lang !== "en") doText(t);
+      } else if (m.type === "attributes") {
+        var a = m.attributeName, val = t.getAttribute(a), w = wroteAttr.get(t);
+        if (w && w[a] === val) continue;
+        var o = origAttr.get(t) || {};
+        o[a] = val; origAttr.set(t, o);
+        if (lang !== "en") doEl(t);
+      } else if (lang !== "en") {
+        for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+
+  var css = document.createElement("style");
+  css.textContent =
+    "#i18n-switch{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,28,26,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.25);font:500 12px/1 ui-monospace,Menlo,monospace}" +
+    "#i18n-switch button{all:unset;cursor:pointer;color:#cfd8d5;padding:6px 9px;border-radius:999px;letter-spacing:.05em}" +
+    "#i18n-switch button[aria-pressed=true]{background:#3cc4ad;color:#0e1513}" +
+    "#i18n-switch button:focus-visible{outline:2px solid #3cc4ad;outline-offset:2px}";
+  document.head.appendChild(css);
+  var box = document.createElement("div");
+  box.id = "i18n-switch"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Language");
+  LANGS.forEach(function (l) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = l.toUpperCase(); b.dataset.lang = l;
+    b.addEventListener("click", function () { set(l, true); });
+    box.appendChild(b);
+  });
+  document.body.appendChild(box);
+
+  function set(l, save) {
+    lang = LANGS.indexOf(l) >= 0 ? l : "en";
+    [].forEach.call(box.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    apply();
+    if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
+  }
+  var start = (location.hash || "").replace("#", "");
+  if (LANGS.indexOf(start) < 0) { try { start = localStorage.getItem("lang"); } catch (e) { start = null; } }
+  set(start || "en", false);
+})();
+</script>
+</body></html>

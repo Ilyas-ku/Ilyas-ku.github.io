@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forest Gain: Reports vs Satellites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; numbers in mono; country maps in a two-column gallery on white plates */
+:root{
+  --bg:#f4f6f2; --surface:#ffffff; --ink:#18211a; --muted:#5b685d; --line:#d5ddd3;
+  --kept:#0b8a1e; --new:#2f80d9; --lost:#d9488e; --accent:#0b7a2a;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#101511;--surface:#171e18;--ink:#e4ece4;--muted:#93a395;--line:#29342a;--accent:#4fc46a;color-scheme:dark}}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.col{max-width:68ch}
+section{display:flex;flex-direction:column;gap:16px}
+.kicker{font:500 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font:700 clamp(2rem,5.5vw,3.2rem)/1.05 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:18ch}
+h2{font:700 clamp(1.35rem,3.2vw,1.8rem)/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 1.02rem var(--display);margin:0}
+p{margin:0}
+.lead{font-size:1.18rem;color:var(--muted);max-width:60ch}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-top:3px solid var(--accent);padding-top:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat.lost{border-color:var(--lost)}.stat.new{border-color:var(--new)}
+.stat b{font:500 1.7rem/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted)}
+ul.facts{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:3px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;align-items:start}
+@media (max-width:640px){.gallery{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+figure .plate{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+figure img{display:block;width:100%;height:auto}
+figcaption{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--muted)}
+figcaption h3{color:var(--ink)}
+.group{font:500 .76rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);grid-column:1/-1;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.method{font-size:.9rem;color:var(--muted);display:flex;flex-direction:column;gap:10px;max-width:74ch}
+.method ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <p class="kicker">Forests · FAO statistics vs Landsat · 1995–2025</p>
+    <h1>Are forests growing back?</h1>
+    <p class="lead">By the official FAO statistics, almost half of the world’s countries gained forest over the last 30 years. Satellite maps of tall trees confirm that gain in only a quarter of them.</p>
+    <div class="stats">
+      <div class="stat"><b>93 / 215</b><span>countries gained forest area in 1995–2025 (FAO)</span></div>
+      <div class="stat new"><b>+136 Mha</b><span>sum of all gains</span></div>
+      <div class="stat lost"><b>−280 Mha</b><span>sum of all losses</span></div>
+      <div class="stat"><b>21 / 82</b><span>countries where satellites confirm the FAO gain (2000–2020)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">1 · The official picture</p>
+    <h2>Gains are real, but concentrated in a few countries</h2>
+    <ul class="facts">
+      <li>World forest area fell from 4,290 to 4,140 million hectares between 1995 and 2025.</li>
+      <li>China accounts for 44% of all gains, Russia 15%, Canada 6%, India 5% and the USA 4%.</li>
+      <li>As a share of land, forest grew most in Vietnam (+14.7 percentage points), Cuba (+11.6) and Rwanda (+9.6).</li>
+      <li>Two paths: mostly plantations (China, USA, Vietnam, Uzbekistan, Uruguay, Ireland) or mostly natural regrowth on abandoned farmland (Russia, Turkey, Spain, Italy, Greece, Bulgaria).</li>
+    </ul>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Country</th><th class="n">Forest 1995, kha</th><th class="n">Forest 2025, kha</th><th class="n">Gain, kha</th><th class="n">Gain, %</th></tr></thead>
+        <tbody>
+          <tr><td>China</td><td class="n">167,071</td><td class="n">227,153</td><td class="n">+60,082</td><td class="n">+36</td></tr>
+          <tr><td>Russia</td><td class="n">812,043</td><td class="n">832,630</td><td class="n">+20,587</td><td class="n">+2</td></tr>
+          <tr><td>Canada</td><td class="n">360,541</td><td class="n">368,819</td><td class="n">+8,278</td><td class="n">+2</td></tr>
+          <tr><td>India</td><td class="n">65,764</td><td class="n">72,739</td><td class="n">+6,974</td><td class="n">+11</td></tr>
+          <tr><td>USA</td><td class="n">302,993</td><td class="n">308,895</td><td class="n">+5,902</td><td class="n">+2</td></tr>
+          <tr><td>Vietnam</td><td class="n">10,580</td><td class="n">14,790</td><td class="n">+4,210</td><td class="n">+40</td></tr>
+          <tr><td>Spain</td><td class="n">15,499</td><td class="n">19,133</td><td class="n">+3,634</td><td class="n">+23</td></tr>
+          <tr><td>France</td><td class="n">14,862</td><td class="n">17,795</td><td class="n">+2,933</td><td class="n">+20</td></tr>
+          <tr><td>Turkey</td><td class="n">19,966</td><td class="n">22,806</td><td class="n">+2,840</td><td class="n">+14</td></tr>
+          <tr><td>South Africa</td><td class="n">20,254</td><td class="n">22,881</td><td class="n">+2,627</td><td class="n">+13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method">Top 10 by absolute gain. Source: FAOSTAT, Forest Resources Assessment 2025.</p>
+  </section>
+
+  <section>
+    <p class="kicker">2 · What satellites see</p>
+    <h2>Most of the reported gain does not show up as tall trees</h2>
+    <ul class="facts">
+      <li>Of 82 countries where FAO reports forest gain in 2000–2020, Landsat maps confirm a gain in 21. Where FAO reports a loss, the satellite agrees in 73 of 81.</li>
+      <li>China: FAO +23.8%, satellite −1.1%. Russia, Canada, India, the USA, Vietnam, Spain, France, Turkey, Italy, Cuba and Ghana also shrink on the satellite maps.</li>
+      <li>Confirmed gains: Uruguay (+53%), Ireland (+31%), Belarus (+5.6%), Ukraine, Poland, Uzbekistan, Bulgaria and Romania.</li>
+      <li>Germany: FAO +0.9%, satellite −7.9% (−0.80 million ha), mostly from the forest dieback of 2018–2020. FAO still counts those stands as forest.</li>
+      <li>The largest losses on the satellite maps: Brazil (−29.5 million ha); in relative terms Cambodia (−26%), Paraguay (−25%) and Uganda (−25%).</li>
+    </ul>
+    <p class="note"><b>The two sources measure different things.</b> FAO counts land use: a clear-cut that will regrow and a young plantation are still forest. The satellite counts trees at least 5 m tall. So the maps do not disprove a gain in forest land, but they show that in most countries there are not more tall trees than 20 years ago.</p>
+  </section>
+
+  <section>
+    <p class="kicker">3 · Maps, 2000 → 2020</p>
+    <h2>Twelve countries up close</h2>
+    <div class="legend">
+      <span><i style="background:var(--kept)"></i>Forest kept</span>
+      <span><i style="background:var(--new)"></i>New forest</span>
+      <span><i style="background:var(--lost)"></i>Forest lost</span>
+    </div>
+    <div class="gallery">
+      <p class="group">Largest gains</p>
+      <figure><div class="plate"><img src="maps/uruguay.jpg" alt="Forest change map of Uruguay, 2000 to 2020" loading="lazy"></div><figcaption><h3>Uruguay</h3><span>Largest gain in both absolute and relative terms: +0.52 million ha, +53%. The new forest is rectangular plantation blocks.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/belarus.jpg" alt="Forest change map of Belarus, 2000 to 2020" loading="lazy"></div><figcaption><h3>Belarus</h3><span>Second-largest absolute gain: +0.47 million ha.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/ireland.jpg" alt="Forest change map of Ireland, 2000 to 2020" loading="lazy"></div><figcaption><h3>Ireland</h3><span>Second-largest relative gain: +31%.</span></figcaption></figure>
+      <p class="group">Largest losses</p>
+      <figure><div class="plate"><img src="maps/brazil.jpg" alt="Forest change map of Brazil, 2000 to 2020" loading="lazy"></div><figcaption><h3>Brazil</h3><span>Largest absolute loss: −29.5 million ha, along the arc of deforestation in the south and east of the Amazon.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/cambodia.jpg" alt="Forest change map of Cambodia, 2000 to 2020" loading="lazy"></div><figcaption><h3>Cambodia</h3><span>Largest relative loss: −26%.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/paraguay.jpg" alt="Forest change map of Paraguay, 2000 to 2020" loading="lazy"></div><figcaption><h3>Paraguay</h3><span>−25%, with rectangular clearings in the Chaco.</span></figcaption></figure>
+      <p class="group">FAO leaders the satellite does not confirm</p>
+      <figure><div class="plate"><img src="maps/china.jpg" alt="Forest change map of China, 2000 to 2020" loading="lazy"></div><figcaption><h3>China</h3><span>FAO +23.8%, satellite −1.1%.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/vietnam.jpg" alt="Forest change map of Vietnam, 2000 to 2020" loading="lazy"></div><figcaption><h3>Vietnam</h3><span>FAO +24.6%, satellite −5.6%: 20.01 → 18.89 million ha.</span></figcaption></figure>
+      <p class="group">More countries</p>
+      <figure><div class="plate"><img src="maps/russia.jpg" alt="Forest change map of Russia, 2000 to 2020" loading="lazy"></div><figcaption><h3>Russia</h3><span>Satellite −1.48 million ha (−0.2%): 37.2 million ha new and 38.7 million ha lost. FAO +16.0 million ha (+2.0%). Losses in Eastern Siberia and Yakutia, new forest in the European part on abandoned farmland.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/costa_rica.jpg" alt="Forest change map of Costa Rica, 2000 to 2020" loading="lazy"></div><figcaption><h3>Costa Rica</h3><span>Satellite −0.14 million ha (−3.8%), FAO +0.12 million ha (+4.3%). Losses mainly in the north and the Caribbean lowlands.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/argentina.jpg" alt="Forest change map of Argentina, 2000 to 2020" loading="lazy"></div><figcaption><h3>Argentina</h3><span>Satellite −3.64 million ha (−10.8%), FAO −5.95 million ha (−11.1%). Both agree; the losses are clearings in the Chaco.</span></figcaption></figure>
+      <figure><div class="plate"><img src="maps/germany.jpg" alt="Forest change map of Germany, 2000 to 2020" loading="lazy"></div><figcaption><h3>Germany</h3><span>FAO +0.9%, satellite −7.9%. The losses are mostly the dieback of 2018–2020.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="method">
+    <h3>Data and method</h3>
+    <ul>
+      <li>FAO: FAOSTAT Land Use, Forest Resources Assessment 2025 series for 1990–2025 (export of October 2026). The World Bank series AG.LND.FRST is identical, so it is not an independent check.</li>
+      <li>Tree-cover gain and loss: Global Forest Watch (UMD/Hansen) v20260424, 30% canopy threshold, gain 2000–2020 and loss 2001–2020.</li>
+      <li>Maps: GLAD Global Land Cover and Land Use Change 2000–2020 (Potapov et al. 2022), trees at least 5 m tall. Each map cell shows its dominant class (about 0.5 km, about 2 km for the largest countries); areas are counted from the 30 m pixels.</li>
+      <li>Share of land: forest area divided by FAOSTAT land area (2024 land area used for 2025).</li>
+    </ul>
+  </section>
+</main>
+
+<script id="i18n-data">window.I18N={"dict": {"Forest Gain: Reports vs Satellites": ["Waldzuwachs: Statistik vs. Satellit", "Прирост лесов: отчёты и спутник"], "Forests · FAO statistics vs Landsat · 1995–2025": ["Wälder · FAO-Statistik vs. Landsat · 1995–2025", "Леса · статистика ФАО и Landsat · 1995–2025"], "Are forests growing back?": ["Wachsen die Wälder wieder?", "Леса возвращаются?"], "By the official FAO statistics, almost half of the world’s countries gained forest over the last 30 years. Satellite maps of tall trees confirm that gain in only a quarter of them.": ["Laut der amtlichen FAO-Statistik hat fast die Hälfte aller Länder in den letzten 30 Jahren Wald hinzugewonnen. Satellitenkarten hoher Bäume bestätigen diesen Zuwachs nur bei einem Viertel davon.", "По официальной статистике ФАО почти половина стран мира нарастила площадь лесов за последние 30 лет. Спутниковые карты высоких деревьев подтверждают этот рост лишь у четверти из них."], "countries gained forest area in 1995–2025 (FAO)": ["Länder mit mehr Waldfläche 1995–2025 (FAO)", "стран нарастили площадь леса в 1995–2025 (ФАО)"], "sum of all gains": ["Summe aller Zuwächse", "сумма всех приростов"], "sum of all losses": ["Summe aller Verluste", "сумма всех потерь"], "countries where satellites confirm the FAO gain (2000–2020)": ["Länder, in denen Satelliten den FAO-Zuwachs bestätigen (2000–2020)", "стран, где спутник подтверждает рост по ФАО (2000–2020)"], "1 · The official picture": ["1 · Das amtliche Bild", "1 · Официальная картина"], "Gains are real, but concentrated in a few countries": ["Die Zuwächse sind real, aber auf wenige Länder konzentriert", "Прирост есть, но сосредоточен в немногих странах"], "World forest area fell from 4,290 to 4,140 million hectares between 1995 and 2025.": ["Die weltweite Waldfläche sank zwischen 1995 und 2025 von 4.290 auf 4.140 Mio. Hektar.", "Мировая площадь лесов сократилась с 4 290 до 4 140 млн га за 1995–2025 годы."], "China accounts for 44% of all gains, Russia 15%, Canada 6%, India 5% and the USA 4%.": ["Auf China entfallen 44 % aller Zuwächse, auf Russland 15 %, Kanada 6 %, Indien 5 % und die USA 4 %.", "На Китай приходится 44% всего прироста, на Россию 15%, Канаду 6%, Индию 5% и США 4%."], "As a share of land, forest grew most in Vietnam (+14.7 percentage points), Cuba (+11.6) and Rwanda (+9.6).": ["Als Anteil an der Landfläche wuchs der Wald am stärksten in Vietnam (+14,7 Prozentpunkte), Kuba (+11,6) und Ruanda (+9,6).", "По доле суши сильнее всего лес вырос во Вьетнаме (+14,7 п.п.), на Кубе (+11,6) и в Руанде (+9,6)."], "Two paths: mostly plantations (China, USA, Vietnam, Uzbekistan, Uruguay, Ireland) or mostly natural regrowth on abandoned farmland (Russia, Turkey, Spain, Italy, Greece, Bulgaria).": ["Zwei Wege: überwiegend Plantagen (China, USA, Vietnam, Usbekistan, Uruguay, Irland) oder überwiegend natürliche Wiederbewaldung aufgegebener Agrarflächen (Russland, Türkei, Spanien, Italien, Griechenland, Bulgarien).", "Два пути: в основном посадки (Китай, США, Вьетнам, Узбекистан, Уругвай, Ирландия) или в основном естественное зарастание заброшенных сельхозземель (Россия, Турция, Испания, Италия, Греция, Болгария)."], "Country": ["Land", "Страна"], "Forest 1995, kha": ["Wald 1995, Tsd. ha", "Лес 1995, тыс. га"], "Forest 2025, kha": ["Wald 2025, Tsd. ha", "Лес 2025, тыс. га"], "Gain, kha": ["Zuwachs, Tsd. ha", "Прирост, тыс. га"], "Gain, %": ["Zuwachs, %", "Прирост, %"], "China": ["China", "Китай"], "Russia": ["Russland", "Россия"], "Canada": ["Kanada", "Канада"], "India": ["Indien", "Индия"], "USA": ["USA", "США"], "Vietnam": ["Vietnam", "Вьетнам"], "Spain": ["Spanien", "Испания"], "France": ["Frankreich", "Франция"], "Turkey": ["Türkei", "Турция"], "South Africa": ["Südafrika", "ЮАР"], "Top 10 by absolute gain. Source: FAOSTAT, Forest Resources Assessment 2025.": ["Top 10 nach absolutem Zuwachs. Quelle: FAOSTAT, Forest Resources Assessment 2025.", "Топ-10 по абсолютному приросту. Источник: FAOSTAT, Forest Resources Assessment 2025."], "2 · What satellites see": ["2 · Was Satelliten sehen", "2 · Что видит спутник"], "Most of the reported gain does not show up as tall trees": ["Der Großteil des gemeldeten Zuwachses zeigt sich nicht als hohe Bäume", "Большая часть заявленного прироста не видна как высокие деревья"], "Of 82 countries where FAO reports forest gain in 2000–2020, Landsat maps confirm a gain in 21. Where FAO reports a loss, the satellite agrees in 73 of 81.": ["Von 82 Ländern, für die die FAO 2000–2020 einen Waldzuwachs meldet, bestätigen Landsat-Karten ihn in 21. Wo die FAO einen Verlust meldet, stimmt der Satellit in 73 von 81 Fällen zu.", "Из 82 стран, где ФАО показывает рост леса за 2000–2020 годы, карты Landsat подтверждают его в 21. Там, где ФАО показывает сокращение, спутник согласен в 73 из 81."], "China: FAO +23.8%, satellite −1.1%. Russia, Canada, India, the USA, Vietnam, Spain, France, Turkey, Italy, Cuba and Ghana also shrink on the satellite maps.": ["China: FAO +23,8 %, Satellit −1,1 %. Auch Russland, Kanada, Indien, die USA, Vietnam, Spanien, Frankreich, die Türkei, Italien, Kuba und Ghana schrumpfen auf den Satellitenkarten.", "Китай: ФАО +23,8%, спутник −1,1%. Россия, Канада, Индия, США, Вьетнам, Испания, Франция, Турция, Италия, Куба и Гана на спутниковых картах тоже сокращаются."], "Confirmed gains: Uruguay (+53%), Ireland (+31%), Belarus (+5.6%), Ukraine, Poland, Uzbekistan, Bulgaria and Romania.": ["Bestätigte Zuwächse: Uruguay (+53 %), Irland (+31 %), Belarus (+5,6 %), Ukraine, Polen, Usbekistan, Bulgarien und Rumänien.", "Подтверждённый рост: Уругвай (+53%), Ирландия (+31%), Беларусь (+5,6%), Украина, Польша, Узбекистан, Болгария и Румыния."], "Germany: FAO +0.9%, satellite −7.9% (−0.80 million ha), mostly from the forest dieback of 2018–2020. FAO still counts those stands as forest.": ["Deutschland: FAO +0,9 %, Satellit −7,9 % (−0,80 Mio. ha), vor allem durch das Waldsterben 2018–2020. Die FAO zählt diese Bestände weiter als Wald.", "Германия: ФАО +0,9%, спутник −7,9% (−0,80 млн га), в основном из-за гибели лесов в 2018–2020 годах. ФАО по-прежнему считает эти участки лесом."], "The largest losses on the satellite maps: Brazil (−29.5 million ha); in relative terms Cambodia (−26%), Paraguay (−25%) and Uganda (−25%).": ["Die größten Verluste auf den Satellitenkarten: Brasilien (−29,5 Mio. ha); relativ Kambodscha (−26 %), Paraguay (−25 %) und Uganda (−25 %).", "Крупнейшие потери на спутниковых картах: Бразилия (−29,5 млн га); в процентах — Камбоджа (−26%), Парагвай (−25%) и Уганда (−25%)."], "The two sources measure different things.": ["Die beiden Quellen messen Verschiedenes.", "Два источника измеряют разное."], "FAO counts land use: a clear-cut that will regrow and a young plantation are still forest. The satellite counts trees at least 5 m tall. So the maps do not disprove a gain in forest land, but they show that in most countries there are not more tall trees than 20 years ago.": ["Die FAO zählt Landnutzung: Ein Kahlschlag, der wieder aufwächst, und eine junge Plantage gelten weiter als Wald. Der Satellit zählt Bäume ab 5 m Höhe. Die Karten widerlegen also keinen Zuwachs an Waldfläche, zeigen aber, dass es in den meisten Ländern nicht mehr hohe Bäume gibt als vor 20 Jahren.", "ФАО считает землепользование: вырубка, которая зарастёт, и молодая посадка остаются лесом. Спутник считает деревья высотой от 5 м. Поэтому карты не опровергают рост лесных земель, но показывают, что в большинстве стран высоких деревьев не стало больше, чем 20 лет назад."], "3 · Maps, 2000 → 2020": ["3 · Karten, 2000 → 2020", "3 · Карты, 2000 → 2020"], "Twelve countries up close": ["Zwölf Länder im Detail", "Двенадцать стран крупным планом"], "Forest kept": ["Erhaltener Wald", "Сохранившийся лес"], "New forest": ["Neuer Wald", "Новый лес"], "Forest lost": ["Verlorener Wald", "Утраченный лес"], "Largest gains": ["Größte Zuwächse", "Наибольший рост"], "Uruguay": ["Uruguay", "Уругвай"], "Largest gain in both absolute and relative terms: +0.52 million ha, +53%. The new forest is rectangular plantation blocks.": ["Größter Zuwachs absolut und relativ: +0,52 Mio. ha, +53 %. Der neue Wald besteht aus rechteckigen Plantagenblöcken.", "Наибольший рост и в абсолютных величинах, и в процентах: +0,52 млн га, +53%. Новый лес — прямоугольные массивы посадок."], "Belarus": ["Belarus", "Беларусь"], "Second-largest absolute gain: +0.47 million ha.": ["Zweitgrößter absoluter Zuwachs: +0,47 Mio. ha.", "Второй по величине абсолютный прирост: +0,47 млн га."], "Ireland": ["Irland", "Ирландия"], "Second-largest relative gain: +31%.": ["Zweitgrößter relativer Zuwachs: +31 %.", "Второй по величине относительный прирост: +31%."], "Largest losses": ["Größte Verluste", "Наибольшие потери"], "Brazil": ["Brasilien", "Бразилия"], "Largest absolute loss: −29.5 million ha, along the arc of deforestation in the south and east of the Amazon.": ["Größter absoluter Verlust: −29,5 Mio. ha, entlang des Entwaldungsbogens im Süden und Osten Amazoniens.", "Наибольшая абсолютная потеря: −29,5 млн га, вдоль дуги обезлесения на юге и востоке Амазонии."], "Cambodia": ["Kambodscha", "Камбоджа"], "Largest relative loss: −26%.": ["Größter relativer Verlust: −26 %.", "Наибольшая относительная потеря: −26%."], "Paraguay": ["Paraguay", "Парагвай"], "−25%, with rectangular clearings in the Chaco.": ["−25 %, mit rechteckigen Rodungen im Chaco.", "−25%, прямоугольные расчистки в Чако."], "FAO leaders the satellite does not confirm": ["FAO-Spitzenreiter, die der Satellit nicht bestätigt", "Лидеры по ФАО, которых спутник не подтверждает"], "FAO +23.8%, satellite −1.1%.": ["FAO +23,8 %, Satellit −1,1 %.", "ФАО +23,8%, спутник −1,1%."], "FAO +24.6%, satellite −5.6%: 20.01 → 18.89 million ha.": ["FAO +24,6 %, Satellit −5,6 %: 20,01 → 18,89 Mio. ha.", "ФАО +24,6%, спутник −5,6%: 20,01 → 18,89 млн га."], "More countries": ["Weitere Länder", "Другие страны"], "Satellite −1.48 million ha (−0.2%): 37.2 million ha new and 38.7 million ha lost. FAO +16.0 million ha (+2.0%). Losses in Eastern Siberia and Yakutia, new forest in the European part on abandoned farmland.": ["Satellit −1,48 Mio. ha (−0,2 %): 37,2 Mio. ha neu und 38,7 Mio. ha verloren. FAO +16,0 Mio. ha (+2,0 %). Verluste in Ostsibirien und Jakutien, neuer Wald im europäischen Teil auf aufgegebenen Agrarflächen.", "Спутник −1,48 млн га (−0,2%): 37,2 млн га нового и 38,7 млн га утраченного леса. ФАО +16,0 млн га (+2,0%). Потери в Восточной Сибири и Якутии, новый лес в европейской части на заброшенных землях."], "Costa Rica": ["Costa Rica", "Коста-Рика"], "Satellite −0.14 million ha (−3.8%), FAO +0.12 million ha (+4.3%). Losses mainly in the north and the Caribbean lowlands.": ["Satellit −0,14 Mio. ha (−3,8 %), FAO +0,12 Mio. ha (+4,3 %). Verluste vor allem im Norden und im karibischen Tiefland.", "Спутник −0,14 млн га (−3,8%), ФАО +0,12 млн га (+4,3%). Потери в основном на севере и в Карибской низменности."], "Argentina": ["Argentinien", "Аргентина"], "Satellite −3.64 million ha (−10.8%), FAO −5.95 million ha (−11.1%). Both agree; the losses are clearings in the Chaco.": ["Satellit −3,64 Mio. ha (−10,8 %), FAO −5,95 Mio. ha (−11,1 %). Beide stimmen überein; die Verluste sind Rodungen im Chaco.", "Спутник −3,64 млн га (−10,8%), ФАО −5,95 млн га (−11,1%). Направления совпадают; потери — расчистки в Чако."], "Germany": ["Deutschland", "Германия"], "FAO +0.9%, satellite −7.9%. The losses are mostly the dieback of 2018–2020.": ["FAO +0,9 %, Satellit −7,9 %. Die Verluste stammen vor allem aus dem Waldsterben 2018–2020.", "ФАО +0,9%, спутник −7,9%. Потери — в основном гибель лесов 2018–2020 годов."], "Data and method": ["Daten und Methode", "Данные и метод"], "FAO: FAOSTAT Land Use, Forest Resources Assessment 2025 series for 1990–2025 (export of October 2026). The World Bank series AG.LND.FRST is identical, so it is not an independent check.": ["FAO: FAOSTAT Land Use, Reihen des Forest Resources Assessment 2025 für 1990–2025 (Export Oktober 2026). Die Weltbank-Reihe AG.LND.FRST ist identisch und daher keine unabhängige Prüfung.", "ФАО: FAOSTAT Land Use, ряды Forest Resources Assessment 2025 за 1990–2025 (выгрузка октября 2026). Ряд Всемирного банка AG.LND.FRST совпадает с ним, поэтому независимой проверкой не является."], "Tree-cover gain and loss: Global Forest Watch (UMD/Hansen) v20260424, 30% canopy threshold, gain 2000–2020 and loss 2001–2020.": ["Zu- und Abnahme der Baumbedeckung: Global Forest Watch (UMD/Hansen) v20260424, Kronenschlussschwelle 30 %, Zuwachs 2000–2020 und Verlust 2001–2020.", "Прирост и потеря древесного покрова: Global Forest Watch (UMD/Hansen) v20260424, порог сомкнутости 30%, прирост 2000–2020 и потери 2001–2020."], "Maps: GLAD Global Land Cover and Land Use Change 2000–2020 (Potapov et al. 2022), trees at least 5 m tall. Each map cell shows its dominant class (about 0.5 km, about 2 km for the largest countries); areas are counted from the 30 m pixels.": ["Karten: GLAD Global Land Cover and Land Use Change 2000–2020 (Potapov et al. 2022), Bäume ab 5 m Höhe. Jede Kartenzelle zeigt ihre vorherrschende Klasse (etwa 0,5 km, bei den größten Ländern etwa 2 km); die Flächen sind aus den 30-m-Pixeln gezählt.", "Карты: GLAD Global Land Cover and Land Use Change 2000–2020 (Potapov et al. 2022), деревья высотой от 5 м. Каждая ячейка карты окрашена по преобладающему классу (около 0,5 км, у крупнейших стран около 2 км); площади посчитаны по пикселям 30 м."], "Share of land: forest area divided by FAOSTAT land area (2024 land area used for 2025).": ["Landanteil: Waldfläche geteilt durch die FAOSTAT-Landfläche (für 2025 die Landfläche von 2024).", "Доля суши: площадь леса, делённая на площадь суши FAOSTAT (для 2025 года взята площадь суши 2024 года)."], "+136 Mha": ["+136 Mio. ha", "+136 млн га"], "−280 Mha": ["−280 Mio. ha", "−280 млн га"]}, "frag": [["Forest change map of ", "Karte der Waldveränderung: ", "Карта изменения лесов: "], [", 2000 to 2020", ", 2000 bis 2020", ", 2000–2020"]]};</script>
+<script id="i18n-runtime">(function () {
+  // Page translations: exact text lookups (I18N.dict) plus substring rules
+  // (I18N.frag) for text that scripts build at runtime. English is the source.
+  var D = (window.I18N && window.I18N.dict) || {};
+  var F = ((window.I18N && window.I18N.frag) || []).slice().sort(function (a, b) { return b[0].length - a[0].length; });
+  var LANGS = ["en", "de", "ru"], IDX = { de: 0, ru: 1 };
+  var ATTRS = ["aria-label", "placeholder", "title", "alt"];
+  var orig = new WeakMap(), origAttr = new WeakMap(), wrote = new WeakMap(), wroteAttr = new WeakMap();
+  var lang = "en";
+
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+  function tr(en) {
+    if (lang === "en") return en;
+    var k = norm(en);
+    if (!k || !/[A-Za-zÀ-ÿ]/.test(k)) return en;
+    var hit = D[k];
+    var out = hit ? hit[IDX[lang]] : null;
+    if (out == null) {
+      // pad with spaces so rules that start or end with a space also match at the edges
+      var t = " " + k + " ", changed = false;
+      for (var i = 0; i < F.length; i++) {
+        if (t.indexOf(F[i][0]) !== -1) { t = t.split(F[i][0]).join(F[i][1 + IDX[lang]]); changed = true; }
+      }
+      if (!changed) return en;
+      out = t.trim();
+    }
+    var lead = en.match(/^\s*/)[0], trail = en.match(/\s*$/)[0];
+    return lead + out + trail;
+  }
+  function doText(n) {
+    var p = n.parentNode;
+    if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || (p.closest && p.closest("#i18n-switch"))) return;
+    if (!orig.has(n)) orig.set(n, n.nodeValue);
+    var v = tr(orig.get(n));
+    if (n.nodeValue !== v) { wrote.set(n, v); n.nodeValue = v; }
+  }
+  function doEl(el) {
+    if (el.id === "i18n-switch") return;
+    var m = origAttr.get(el);
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i];
+      if (!el.hasAttribute(a)) continue;
+      if (!m) { m = {}; origAttr.set(el, m); }
+      if (!(a in m)) m[a] = el.getAttribute(a);
+      var v = tr(m[a]);
+      if (el.getAttribute(a) !== v) {
+        var w = wroteAttr.get(el) || {}; w[a] = v; wroteAttr.set(el, w);
+        el.setAttribute(a, v);
+      }
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.nodeName)) return;
+    doEl(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    var n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) doText(n);
+      else if (n.id === "i18n-switch") continue;
+      else doEl(n);
+    }
+  }
+  var titleEn = document.title;
+  function apply() {
+    walk(document.body);
+    document.title = tr(titleEn);
+    document.documentElement.lang = lang;
+  }
+  // Page scripts keep writing English; record it as the new original and
+  // translate it, but ignore the mutations this script made itself.
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], t = m.target;
+      if (m.type === "characterData") {
+        if (t.nodeValue === wrote.get(t)) continue;
+        orig.set(t, t.nodeValue);
+        if (lang !== "en") doText(t);
+      } else if (m.type === "attributes") {
+        var a = m.attributeName, val = t.getAttribute(a), w = wroteAttr.get(t);
+        if (w && w[a] === val) continue;
+        var o = origAttr.get(t) || {};
+        o[a] = val; origAttr.set(t, o);
+        if (lang !== "en") doEl(t);
+      } else if (lang !== "en") {
+        for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+
+  var css = document.createElement("style");
+  css.textContent =
+    "#i18n-switch{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,28,26,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.25);font:500 12px/1 ui-monospace,Menlo,monospace}" +
+    "#i18n-switch button{all:unset;cursor:pointer;color:#cfd8d5;padding:6px 9px;border-radius:999px;letter-spacing:.05em}" +
+    "#i18n-switch button[aria-pressed=true]{background:#3cc4ad;color:#0e1513}" +
+    "#i18n-switch button:focus-visible{outline:2px solid #3cc4ad;outline-offset:2px}";
+  document.head.appendChild(css);
+  var box = document.createElement("div");
+  box.id = "i18n-switch"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Language");
+  LANGS.forEach(function (l) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = l.toUpperCase(); b.dataset.lang = l;
+    b.addEventListener("click", function () { set(l, true); });
+    box.appendChild(b);
+  });
+  document.body.appendChild(box);
+
+  function set(l, save) {
+    lang = LANGS.indexOf(l) >= 0 ? l : "en";
+    [].forEach.call(box.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    apply();
+    if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
+  }
+  var start = (location.hash || "").replace("#", "");
+  if (LANGS.indexOf(start) < 0) { try { start = localStorage.getItem("lang"); } catch (e) { start = null; } }
+  set(start || "en", false);
+})();
+</script>
+</body>
+</html>
